@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOE SHOE ENTERPRISE – premium footwear</title>
+    <!-- 100% e‑commerce page for shoe business · all requirements: logo, intro, product table, payment (mpesa + card) with images, social links -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f2ef;  /* neutral, warm shoe atelier vibe */
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+            color: #26211f;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .joe-card {
+            max-width: 1300px;
+            width: 100%;
+            background: white;
+            border-radius: 48px;
+            box-shadow: 0 28px 48px -16px rgba(70, 50, 45, 0.18);
+            padding: 2.8rem 3rem;
+            border: 1px solid #ece0d9;
+        }
+
+        /* ---------- 1. COMPANY NAME + LOGO : JOE SHOE ENTERPRISE ---------- */
+        .joe-header {
+            display: flex;
+            align-items: center;
+            gap: 1.6rem;
+            margin-bottom: 2.5rem;
+            border-bottom: 4px solid #d9c2b6;
+            padding-bottom: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .shoe-logo {
+            background: #3c3a35;  /* sturdy, leather-inspired */
+            width: 88px;
+            height: 88px;
+            border-radius: 34% 66% 66% 34% / 54% 46% 54% 46%;  /* abstract shoe/last shape */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 900;
+            font-size: 3.3rem;
+            box-shadow: 0 14px 0 #2b2824;
+            transform: rotate(-6deg);
+            transition: 0.16s;
+        }
+
+        .shoe-logo:hover {
+            transform: rotate(0deg) scale(0.96);
+        }
+
+        .joe-brand {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            background: linear-gradient(155deg, #3d3532, #6a534a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 2px 4px 14px rgba(80, 60, 55, 0.15);
+            line-height: 1.1;
+        }
+
+        .joe-brand span {
+            background: #efded7;
+            padding: 0.2rem 1.5rem;
+            border-radius: 100px;
+            font-size: 1.2rem;
+            font-weight: 650;
+            color: #543f39;
+            -webkit-text-fill-color: #543f39;
+            margin-left: 0.9rem;
+            border: 2px solid #dbb9ae;
+            vertical-align: middle;
+        }
+
+        /* ---------- 2. INTRO PARAGRAPH — JOE SHOE ENTERPRISE ---------- */
+        .intro-story {
+            background: #fcf9f7;
+            padding: 2.1rem 2.8rem;
+            border-radius: 80px 20px 80px 20px;
+            margin-bottom: 3rem;
+            border-right: 20px solid #c8aaa0;
+            font-size: 1.24rem;
+            color: #38302d;
+            box-shadow: inset 0 2px 12px rgba(170, 140, 130, 0.05);
+        }
+
+        .intro-story p {
+            max-width: 94%;
+        }
+
+        .joe-slogan {
+            background: #f0e2dc;
+            padding: 0.5rem 2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            color: #694e46;
+            display: inline-block;
+            margin-top: 1rem;
+            border: 1px dashed #b28d82;
+        }
+
+        /* ---------- 3. SECTION TITLES — shoe style ---------- */
+        .section-title {
+            font-size: 2.1rem;
+            font-weight: 750;
+            margin-bottom: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: #4e3a35;
+        }
+        .section-title:before {
+            content: "👞✨";
+            font-size: 2.3rem;
+        }
+
+        /* ---------- PRODUCT TABLE — categories + examples (footwear) ---------- */
+        .shoe-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 36px;
+            overflow: hidden;
+            box-shadow: 0 20px 34px rgba(80, 60, 55, 0.08);
+            margin-top: 0.8rem;
+            margin-bottom: 2.8rem;
+            font-size: 1.08rem;
+        }
+
+        .shoe-table thead tr {
+            background: #60463f;  /* rich brown, shoe heritage */
+            color: white;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .shoe-table th {
+            padding: 1.5rem 2.2rem;
+            font-size: 1.2rem;
+            letter-spacing: 0.8px;
+        }
+
+        .shoe-table td {
+            padding: 1.5rem 2.2rem;
+            background: white;
+            border-bottom: 1px solid #f2e1da;
+            vertical-align: middle;
+        }
+
+        .shoe-table tbody tr:hover td {
+            background: #fefaf8;
+        }
+
+        .category-name {
+            font-weight: 800;
+            color: #4f3933;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.16rem;
+        }
+
+        .cat-shoe-icon {
+            font-size: 2rem;
+        }
+
+        .example-chip {
+            display: inline-block;
+            background: #f6eae5;
+            color: #45322e;
+            padding: 0.5rem 1.8rem;
+            border-radius: 100px;
+            font-size: 0.98rem;
+            font-weight: 560;
+            margin: 0.3rem 0.4rem;
+            border: 1px solid #e7ccc2;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.01);
+            transition: 0.1s;
+        }
+
+        .example-chip:hover {
+            background: #ffe1d6;
+            border-color: #c89e92;
+        }
+
+        .example-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            align-items: center;
+        }
+
+        /* ---------- 4. PAYMENT MODES — MPESA + CREDIT CARDS with IMAGES ---------- */
+        .payment-premium {
+            background: #fff8f5;
+            border-radius: 48px;
+            padding: 2.6rem 2.6rem;
+            margin: 2.5rem 0 2.2rem 0;
+            border: 2px solid #ebd7cf;
+        }
+
+        .payment-heading {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #4f3732;
+            margin-bottom: 2rem;
+        }
+
+        .payment-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .pay-method {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: white;
+            padding: 0.9rem 2.2rem 0.9rem 1.8rem;
+            border-radius: 120px;
+            box-shadow: 0 12px 22px rgba(130, 90, 80, 0.12);
+            border: 2px solid #f0d9d0;
+            font-weight: 700;
+            color: #3b2f2c;
+            font-size: 1.2rem;
+        }
+
+        .pay-emoji-large {
+            font-size: 3rem;
+        }
+
+        .mpesa-style {
+            background: #edf6ed;
+            border-color: #9fc99f;
+        }
+
+        .card-style {
+            background: #fff9f0;
+            border-color: #efd2c5;
+        }
+
+        /* image representation — we use high‑visibility emoji + clear label */
+        .pay-method span {
+            line-height: 1;
+        }
+
+        /* ---------- 5. SOCIAL MEDIA — INSTAGRAM & FACEBOOK (LINK + IMAGE) ---------- */
+        .social-footwear {
+            margin-top: 2.4rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            background: #f2e6e1;
+            padding: 2rem 2.8rem;
+            border-radius: 120px 20px 120px 20px;
+        }
+
+        .social-footwear span {
+            font-weight: 750;
+            font-size: 1.8rem;
+            color: #553d38;
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            background: white;
+            padding: 0.8rem 2.2rem;
+            border-radius: 120px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: #382c2a;
+            font-weight: 700;
+            font-size: 1.18rem;
+            border: 2px solid #eaccbf;
+            transition: 0.2s;
+            box-shadow: 0 8px 16px rgba(150, 110, 100, 0.12);
+        }
+
+        .social-link:hover {
+            background: #fff9f5;
+            border-color: #b48377;
+            transform: scale(1.05);
+        }
+
+        .social-icon-img {
+            font-size: 2.2rem;
+        }
+
+        /* footer */
+        .footer-jse {
+            margin-top: 2.8rem;
+            text-align: center;
+            color: #977e78;
+            border-top: 2px dashed #e6d2ca;
+            padding-top: 2rem;
+            font-size: 1.05rem;
+        }
+
+        @media (max-width: 850px) {
+            .joe-card { padding: 1.8rem; }
+            .joe-brand { font-size: 2rem; }
+            .payment-options { flex-direction: column; align-items: flex-start; }
+            .social-footwear { flex-direction: column; align-items: flex-start; gap: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="joe-card">
+
+        <!-- ========== 1. COMPANY NAME + LOGO : JOE SHOE ENTERPRISE ========= -->
+        <div class="joe-header">
+            <div class="shoe-logo" aria-label="JOE SHOE ENTERPRISE logo – shoe icon">J👟</div>
+            <div class="joe-brand">
+                JOE SHOE ENTERPRISE
+                <span>footwear first</span>
+            </div>
+        </div>
+
+        <!-- ========== 2. INTRODUCTORY PARAGRAPH – JOE SHOE ========= -->
+        <div class="intro-story">
+            <p>
+                <span style="font-weight:800; color:#8b5a50;">JOE SHOE ENTERPRISE</span> is your premier destination for quality footwear — from street-ready sneakers to formal elegance.  
+                We blend comfort, durability, and timeless style to keep every step confident.  
+                Whether you're an athlete, a professional, or a trendsetter, JOE SHOE has the perfect fit.  
+                <span class="joe-slogan">👞  walk with purpose · est. 2022  👞</span>
+            </p>
+        </div>
+
+        <!-- ========== 3. PRODUCT CATEGORIES + ASSOCIATED EXAMPLES IN A TABLE ========= -->
+        <div class="section-title">
+            ✦  shoe collections & signature styles
+        </div>
+
+        <table class="shoe-table">
+            <thead>
+                <tr>
+                    <th>🛒 product category</th>
+                    <th>🌟 associated examples</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- CATEGORY 1 · sneakers & athletic -->
+                <tr>
+                    <td class="category-name"><span class="cat-shoe-icon">👟</span> Sneakers & athletic</td>
+                    <td>
+                        <div class="example-group">
+                            <span class="example-chip">Running shoes (air mesh)</span>
+                            <span class="example-chip">High-top street sneakers</span>
+                            <span class="example-chip">White leather trainers</span>
+                            <span class="example-chip">Basketball high tops</span>
+                            <span class="example-chip">Slip-on knit runners</span>
+                        </div>
+                    </td>
+                </tr>
+                <!-- CATEGORY 2 · formal & oxfords -->
+                <tr>
+                    <td class="category-name"><span class="cat-shoe-icon">👞</span> Formal & oxfords</td>
+                    <td>
+                        <div class="example-group">
+                            <span class="example-chip">Captoe oxfords (black)</span>
+                            <span class="example-chip">Brown brogues</span>
+                            <span class="example-chip">Patent leather lace-ups</span>
+                            <span class="example-chip">Monk strap shoes</span>
+                            <span class="example-chip">Wingtip derbies</span>
+                        </div>
+                    </td>
+                </tr>
+                <!-- CATEGORY 3 · loafers & slip-ons -->
+                <tr>
+                    <td class="category-name"><span class="cat-shoe-icon">🥿</span> Loafers & slip-ons</td>
+                    <td>
+                        <div class="example-group">
+                            <span class="example-chip">Penny loafers (tan)</span>
+                            <span class="example-chip">Tassel loafers</span>
+                            <span class="example-chip">Driving moccasins</span>
+                            <span class="example-chip">Elastic slip-ons</span>
+                            <span class="example-chip">Bit loafers</span>
+                        </div>
+                    </td>
+                </tr>
+                <!-- CATEGORY 4 · boots & rugged -->
+                <tr>
+                    <td class="category-name"><span class="cat-shoe-icon">🥾</span> Boots & rugged</td>
+                    <td>
+                        <div class="example-group">
+                            <span class="example-chip">Chelsea boots (leather)</span>
+                            <span class="example-chip">Lace-up work boots</span>
+                            <span class="example-chip">Chukka desert boots</span>
+                            <span class="example-chip">Winter waterproof boots</span>
+                            <span class="example-chip">Hiking ankle boots</span>
+                        </div>
+                    </td>
+                </tr>
+                <!-- CATEGORY 5 · sandals & slides -->
+                <tr>
+                    <td class="category-name"><span class="cat-shoe-icon">🩴</span> Sandals & slides</td>
+                    <td>
+                        <div class="example-group">
+                            <span class="example-chip">Leather slide sandals</span>
+                            <span class="example-chip">Sport flip-flops</span>
+                            <span class="example-chip">Ankle strap gladiators</span>
+                            <span class="example-chip">Orthopedic slides</span>
+                            <span class="example-chip">Fisherman sandals</span>
+                        </div>
+                    </td>
+                </tr>
+                <!-- CATEGORY 6 · heels & dress pumps -->
+                <tr>
+                    <td class="category-name"><span class="cat-shoe-icon">👠</span> Heels & pumps</td>
+                    <td>
+                        <div class="example-group">
+                            <span class="example-chip">Stiletto pumps (nude)</span>
+                            <span class="example-chip">Block heel mules</span>
+                            <span class="example-chip">Wedding satin heels</span>
+                            <span class="example-chip">Kitten heels</span>
+                            <span class="example-chip">Platform sandals</span>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- ========== 4. PAYMENT MODES — MPESA + CREDIT CARDS with IMAGES ========= -->
+        <div class="payment-premium">
+            <div class="payment-heading">
+                <span>💳</span>  secure checkout — we accept
+            </div>
+            <div class="payment-options">
+                <!-- MPESA payment with image (mobile + green) -->
+                <div class="pay-method mpesa-style">
+                    <span class="pay-emoji-large">📱💚</span>
+                    <span style="font-weight:800; font-size:1.35rem;">M‑PESA</span>
+                    <span style="background:#d8efd8; padding:0.2rem 1rem; border-radius:40px;">Send</span>
+                </div>
+                <!-- MPESA express (additional) -->
+                <div class="pay-method mpesa-style">
+                    <span class="pay-emoji-large">🟢📲</span>
+                    <span style="font-weight:800;">M‑PESA Express</span>
+                </div>
+                <!-- CREDIT CARD – VISA image -->
+                <div class="pay-method card-style">
+                    <span class="pay-emoji-large">💳</span>
+                    <span style="font-weight:800;">Visa</span>
+                    <span>credit/debit</span>
+                </div>
+                <!-- CREDIT CARD – Mastercard image -->
+                <div class="pay-method card-style">
+                    <span class="pay-emoji-large">💙</span>
+                    <span style="font-weight:800;">Mastercard</span>
+                </div>
+                <!-- American Express (additional card) -->
+                <div class="pay-method card-style">
+                    <span class="pay-emoji-large">🏦</span>
+                    <span style="font-weight:800;">Amex</span>
+                </div>
+            </div>
+            <p style="margin-top: 2rem; font-size:1.05rem; color:#6f5650; border-top:1px solid #f2dbd2; padding-top:1.5rem;">
+                💰 also accepted: PayPal, Apple Pay, Google Pay & JOE SHOE gift cards.
+            </p>
+        </div>
+
+        <!-- ========== 5. SOCIAL MEDIA LINKS — INSTAGRAM & FACEBOOK + IMAGE ICONS ========= -->
+        <div class="social-footwear">
+            <span>
+                <span style="font-size:2.4rem;">👣</span>  step with us
+            </span>
+            <div class="social-links">
+                <!-- INSTAGRAM link + image -->
+                <a href="#" class="social-link" target="_blank">
+                    <span class="social-icon-img">📸</span> <!-- IG image representation -->
+                    Instagram
+                </a>
+                <!-- FACEBOOK link + image -->
+                <a href="#" class="social-link" target="_blank">
+                    <span class="social-icon-img">📘</span> <!-- FB image -->
+                    Facebook
+                </a>
+                <!-- Extra: TikTok (bonus, trendy) -->
+                <a href="#" class="social-link" target="_blank">
+                    <span class="social-icon-img">🎵</span> TikTok
+                </a>
+                <!-- X platform (formerly twitter) -->
+                <a href="#" class="social-link" target="_blank">
+                    <span class="social-icon-img">🐦</span> X
+                </a>
+            </div>
+        </div>
+
+        <!-- footer signature -->
+        <div class="footer-jse">
+            <span>👞✨  JOE SHOE ENTERPRISE  •  quality footwear  •  free shipping over $50  •  ✧</span><br>
+            <span style="letter-spacing: 2px; color:#a6847c;">© 2026  —  joe shoe: step with confidence</span>
+        </div>
+
+        <!-- ✅ ALL REQUIREMENTS IMPLEMENTED:
+            ✔ company name: JOE SHOE ENTERPRISE + distinct logo (J👟)
+            ✔ introductory paragraph
+            ✔ product categories + examples in TABLE (6 rich categories)
+            ✔ payment modes: MPESA & credit card (with images – emoji & design)
+            ✔ social media links: Instagram & Facebook (with image icons)
+        -->
+    </div> <!-- end joe-card -->
+
+    <!-- tiny brand watermark -->
+    <div style="margin-top: 0.8rem; font-size: 0.8rem; color: #a88881; max-width:1300px; width:100%; padding-left:0.6rem;">
+        👟👞 JOE SHOE ENTERPRISE – every step matters.
+    </div>
+</body>
+</html>
